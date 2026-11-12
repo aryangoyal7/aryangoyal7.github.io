@@ -13,7 +13,17 @@ page_class: robot-learning-guide
   <figcaption style="margin-top: 0.5em; font-size: 0.7em; line-height: 1.45; opacity: 0.8;">Vintage tin toy robots, the kind Andy Warhol painted for his 1983 <em>Toy Paintings</em> (see his <a href="https://www.bukowskis.com/en/auctions/635/366-andy-warhol-robot-toy-painting" target="_blank" rel="noopener"><em>Robot</em></a>). Warhol studied at Carnegie Tech, now CMU, which later opened the first robotics department in the U.S. and gave us ALVINN and DAgger. It's also where I'm headed next. Photo: <a href="https://commons.wikimedia.org/wiki/File:Istambul_-_Rahmi_M._Ko%C3%A7_Museum_-_Toy_robots_-_2026-03_-_p05.jpg" target="_blank" rel="noopener">Александр Сигачёв</a>, CC0.</figcaption>
 </figure>
 
-## Introduction
+<details class="il-toc" markdown="1">
+<summary>In this walkthrough</summary>
+
+1. [States, policies, and distributions](#the-setup)
+2. [Training error and deployment cost](#what-we-care-about-and-what-we-can-measure)
+3. [Compounding error and recovery](#the-worst-case-compounding-error)
+4. [DAgger and log-loss](#training-where-the-learner-goes-dagger)
+5. [Stability and smoothness](#where-smoothness-comes-from-stability)
+6. [Continuous actions and lower bounds](#robots-have-continuous-actions)
+
+</details>
 
 ## The setup
 
@@ -216,6 +226,8 @@ Plug in some numbers. A 20-second task at 50 Hz has $T=1000$ steps. A per-step d
 
 > **Takeaway.** $T^2\epsilon$ is the chance of a mistake (up to $T\epsilon$) times the worst-case price of a mistake (up to $T$). The second factor is not a law of imitation learning. It comes from assuming nothing about recovery.
 {: .takeaway}
+
+{% include robot-learning/explorer.html kind="trap" number="01" title="How one mistake becomes many costs" description="Change the error rate or horizon. Press Play to build the expected cost one step at a time." assumption="Toy model: each safe step independently fails with probability ε. Failure costs 1 immediately and on every later step; the expert costs 0. The exact cost is Σ[1 − (1 − ε)ᵗ]. The dashed curve is min(T, εT(T + 1)/2), a union-bound upper bound for this model. This illustrates the quadratic mechanism; it is not a proof for every system." %}
 
 ## When the robot can recover
 
@@ -507,9 +519,9 @@ $$
 
 This is Lemma 2.1 of [Simchowitz et al. (2025)](https://arxiv.org/abs/2503.09722){:ext}. Each piece of the constant has a meaning. The factor $\frac{1}{1-\rho}$ is how long a disturbance lingers, and $C$ allows for a transient overshoot before the decay sets in. The $2$ counts the direct effect of the wrong action and the state drift it causes. And $L_{\hat\pi}$ says that the learner's own sensitivity matters: a policy that reacts sharply to small state changes turns a small drift into large action differences.
 
-The geometric series is the heart of the argument, so it is worth seeing what happens as $\rho$ crosses $1$. The left panel below follows one push over time, and the right panel adds up its effect over an episode of $T$ steps.
+The geometric series is the heart of the argument, so it is worth seeing what happens as $\rho$ crosses $1$. The interactive figure below follows one push and adds up its effect over an episode of $T$ steps.
 
-![Effect of one push over time and its accumulated effect over the horizon, for contracting, marginal, and expanding dynamics](/images/blog/robot-learning/fig_stability_regimes.png)
+{% include robot-learning/explorer.html kind="decay" number="02" title="How long does one disturbance last?" description="Move ρ across 1. The blue curve adds the orange contributions as time advances." assumption="Scalar example: a unit disturbance contributes ρʲ at lag j, with C = 1. The plot sums j = 0 through T − 1. Only ρ < 1 gives the finite infinite-horizon bound 1/(1 − ρ)." %}
 
 For $T=100$, the accumulated effect is about $10$ when $\rho=0.9$ (and never more, however long the episode), exactly $100$ when $\rho=1$, and about $1.4\times10^5$ when $\rho=1.1$. Contracting dynamics give a constant amplification, marginal dynamics give $O(T)$, and expanding dynamics give amplification exponential in the horizon. This is the same funnel picture as in the [action chunking stability project page](/publication/2026-stability-action-chunking).
 
@@ -604,13 +616,13 @@ $$
 R_{\mathrm{train}}\approx\frac{0.1}{100\times0.05}=0.02.
 $$
 
-But its own loop has $$\rho'=0.95+0.1=1.05$$: each step, it adds 5% to the tilt. After 100 steps, the expert's tilt is down to 0.6% of where it started, and the learner's is 125 times larger. The left panel below shows both, along with a second learner we will meet in a moment.
+But its own loop has $$\rho'=0.95+0.1=1.05$$: each step, it adds 5% to the tilt. After 100 steps, the expert's tilt is down to 0.6% of where it started, and the learner's is 125 times larger. The interactive figure below lets you compare the expert with different learner gains.
 
-![Left: tilt over time for the expert and two learners with opposite gain errors. Right: the learner's action error on the expert's states, concentrated in the first 20 steps](/images/blog/robot-learning/fig_gain_example.png)
+{% include robot-learning/explorer.html kind="gain" number="03" title="Same demonstration error, different stability" description="Compare k = 0.95 and k = 1.15. Both differ from the expert by 0.10, but their rollouts go in opposite directions." assumption="Exact scalar model: xₜ₊₁ = 2xₜ + uₜ, uₜ = −kxₜ, x₁ = 1. The expert uses k = 1.05. The vertical axis is logarithmic; the readout averages absolute action error over the first T expert states. This is a worked example, not the general lower-bound construction." %}
 
-Why doesn't the training error notice? Look at where it comes from: $\lvert\Delta k\rvert\,\lvert x_t\rvert$, plotted in the right panel. The expert's tilt shrinks geometrically, so after the first few dozen steps the demonstration shows a robot sitting almost upright and commanding almost nothing, and every gain predicts almost nothing there. The first $1/(1-\lvert\rho\rvert)=20$ steps carry about two thirds of the total error, and averaging over $T$ steps dilutes that information by $1/T$. With a $T=1000$ step demonstration, the same wrong gain has $R_{\mathrm{train}}\approx0.002$, ten times smaller, while the learner's rollout only gets worse.
+Why doesn't the training error notice? Look at where it comes from: $\lvert\Delta k\rvert\,\lvert x_t\rvert$. The figure reports its average over the demonstration. The expert's tilt shrinks geometrically, so after the first few dozen steps the demonstration shows a robot sitting almost upright and commanding almost nothing, and every gain predicts almost nothing there. The first $1/(1-\lvert\rho\rvert)=20$ steps carry about two thirds of the total error, and averaging over $T$ steps dilutes that information by $1/T$. With a $T=1000$ step demonstration, the same wrong gain has $R_{\mathrm{train}}\approx0.002$, ten times smaller, while the learner's rollout only gets worse.
 
-The sign of the error matters too. With $\Delta k=+0.1$ instead (the dashed line), $$\rho'=0.85$$ and the learner is more stable than the expert. Both learners have exactly the same training error, because $R_{\mathrm{train}}$ depends only on $\lvert\Delta k\rvert$. One balances better than the expert, and the other falls over. The training error cannot tell them apart.
+The sign of the error matters too. With $\Delta k=+0.1$ instead (set the slider to $1.15$), $$\rho'=0.85$$ and the learner is more stable than the expert. Both learners have exactly the same training error, because $R_{\mathrm{train}}$ depends only on $\lvert\Delta k\rvert$. One balances better than the expert, and the other falls over. The training error cannot tell them apart.
 
 > **Takeaway.** A stable expert's demonstrations contract toward equilibrium, where every policy looks alike. A learner can match them closely and still close its loop with the wrong gain, because the quantity that decides stability, $$\rho'=\rho-b\,\Delta k$$, barely shows up in the data.
 {: .takeaway}

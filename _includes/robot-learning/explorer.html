@@ -1,0 +1,9 @@
+<figure class="il-explorer" data-explorer="{{ include.kind }}">
+  <figcaption><span class="il-eyebrow">Interactive figure · {{ include.number }}</span><strong>{{ include.title }}</strong></figcaption>
+  <p class="il-instruction">{{ include.description }}</p>
+  <div class="il-controls"></div>
+  <div class="il-chart"></div>
+  <p class="il-readout" aria-live="polite"></p>
+  <p class="il-assumption">{{ include.assumption }}</p>
+  <noscript>{% if include.kind == 'decay' %}<img src="/images/blog/robot-learning/fig_stability_regimes.png" alt="Disturbance decay and accumulation for three stability regimes">{% elsif include.kind == 'gain' %}<img src="/images/blog/robot-learning/fig_gain_example.png" alt="Expert and learner tilt trajectories and demonstration error">{% endif %}<p>Enable JavaScript to explore this example. The equations and derivation below remain available.</p></noscript>
+</figure>
