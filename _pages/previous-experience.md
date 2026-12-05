@@ -7,7 +7,7 @@ author_profile: false
 
 ## Research and Professional Experience
 
-- **Neo Cambrian AI** | Member of Technical Staff, Robot Policy | Sep 2026 – Present  
+- **Neocambrian AI** | Member of Technical Staff, Robot Policy | Sep 2026 – Present  
   I work on Neo VLA, a robot policy that uses wrist-camera images and language to predict the next second of motion for two arms and their grippers. I adapted Qwen on images, reasoning data, and tokenized actions, then trained a 609M-parameter action head on 15.05M examples.  
   I built a [real-to-sim system](https://x.com/arygoy/status/2120146482158559412) that reproduced the physical robot’s motion to within 5 mm when replaying the same commands. Using an LLM agent to supply DAgger corrections and MimicGen to expand the training data raised task success from 25–30% to 65–70%. I transferred the learned skills back to AgileX PiPER-X arms.
 
