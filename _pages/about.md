@@ -8,12 +8,14 @@ redirect_from:
 ---
 
 Hi, I'm Aryan Goyal.\
-I recently graduated from the [Indian Institute of Technology Bombay](https://www.iitb.ac.in/).\
+I work at Neo Cambrian AI. I'm training Neo VLA, a robot foundation model.\
+I also work with Professor Zhongzheng (Jason) Ren at UNC Chapel Hill on a policy for multi-humanoid collaboration.
+
+My goal is to build a generalist robot policy.
+
+I earned my B.Tech. and M.Tech. at [IIT Bombay](https://www.iitb.ac.in/), with a minor in Machine Learning and Data Science.\
 I'm an incoming [MS in Computer Vision](https://mscv.ri.cmu.edu/) student at the [Robotics Institute](https://www.ri.cmu.edu/), [School of Computer Science](https://www.cs.cmu.edu/), [Carnegie Mellon University](https://www.cmu.edu/).\
-I work on imitation learning, with a generalist robot policy as the north star.\
-Previously, I worked on fine-grained medical imaging at [Qure.AI](https://www.qure.ai/).
-
-
+Before moving into robotics, I worked on diffusion models for chest X-rays at [Qure.AI](https://www.qure.ai/).
 
 {% include base_path %}
 
