@@ -13,7 +13,7 @@ I also work with Professor Zhongzheng (Jason) Ren at UNC Chapel Hill on a policy
 
 My goal is to build a generalist robot policy.
 
-I earned my B.Tech. and M.Tech. at [IIT Bombay](https://www.iitb.ac.in/), with a minor in Machine Learning and Data Science.\
+I recently graduated from [IIT Bombay](https://www.iitb.ac.in/). I did my BTech and MTech in engineering. I also did a minor in Machine Learning and Data Science.\
 I'm an incoming [MS in Computer Vision](https://mscv.ri.cmu.edu/) student at the [Robotics Institute](https://www.ri.cmu.edu/), [School of Computer Science](https://www.cs.cmu.edu/), [Carnegie Mellon University](https://www.cmu.edu/).\
 Before moving into robotics, I worked on diffusion models for chest X-rays at [Qure.AI](https://www.qure.ai/).
 
