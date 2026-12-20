@@ -13,6 +13,14 @@ I also work with Professor Zhongzheng (Jason) Ren at UNC Chapel Hill on a policy
 
 My goal is to build a generalist robot policy.
 
+## Recent Work
+
+- **Agentic DAgger**: Automated expert corrections in simulation for robot-policy post-training. · [Announcement and demo](https://x.com/arygoy/status/2133193374517661921) · [Technical report section](https://neocambrian.ai/research/cambrian-0#agentic-dagger)
+
+- **Cambrian-0: Robot Foundation Model**: A vision-language-action model for bimanual manipulation, pre-trained on handheld-gripper data. · [Announcement](https://x.com/arygoy/status/2132912113849147442) · [Technical report](https://neocambrian.ai/research/cambrian-0)
+
+<!-- Add newly released projects here, newest first. -->
+
 I recently graduated from [IIT Bombay](https://www.iitb.ac.in/). I did my BTech and MTech in engineering. I also did a minor in Machine Learning and Data Science.\
 I'm an incoming [MS in Computer Vision](https://mscv.ri.cmu.edu/) student at the [Robotics Institute](https://www.ri.cmu.edu/), [School of Computer Science](https://www.cs.cmu.edu/), [Carnegie Mellon University](https://www.cmu.edu/).\
 Before moving into robotics, I worked on diffusion models for chest X-rays at [Qure.AI](https://www.qure.ai/).
