@@ -11,7 +11,7 @@ Hi, I'm Aryan Goyal.\
 I work at Neocambrian AI. I'm training Neo VLA, a robot foundation model.\
 I also work with Professor Zhongzheng (Jason) Ren at UNC Chapel Hill on a policy for multi-humanoid collaboration.
 
-My goal is to build a generalist robot policy.
+My goal is to build a generalist robot policy. I'm betting on robot reasoning models that autoregressively generate tokens to reason about the world and act in it.
 
 ## Recent Work
 
