@@ -8,8 +8,8 @@ author_profile: false
 ## Research and Professional Experience
 
 - **Neocambrian AI** | Member of Technical Staff, Robot Policy | Sep 2026 – Present  
-  I work on Neo VLA, a robot policy that uses wrist-camera images and language to predict the next second of motion for two arms and their grippers. I adapted Qwen on images, reasoning data, and tokenized actions, then trained a 609M-parameter action head on 15.05M examples.  
-  I built a [real-to-sim system](https://x.com/arygoy/status/2120146482158559412) that reproduced the physical robot’s motion to within 5 mm when replaying the same commands. Using an LLM agent to supply DAgger corrections and MimicGen to expand the training data raised task success from 25–30% to 65–70%. I transferred the learned skills back to AgileX PiPER-X arms.
+  I contributed to the development and launch of [Cambrian-0](https://neocambrian.ai/research/cambrian-0), introduced by our team as India's first robot foundation model. It is a vision-language-action model pre-trained on 110,000 bimanual handheld-gripper demonstrations, without robot action data.  
+  I built a [real-to-sim system](https://x.com/arygoy/status/2120146482158559412) that reproduced the physical robot’s motion to within 5 mm when replaying the same commands. Using [Agentic DAgger](https://neocambrian.ai/research/cambrian-0#agentic-dagger) to automate expert corrections in simulation and MimicGen to expand the training data raised task success from 25–30% to 65–70%. I transferred the learned skills back to AgileX PiPER-X arms.
 
 - **UNC Chapel Hill** | Research Collaborator with Prof. Zhongzheng (Jason) Ren | Oct 2026 – Present  
   I train a centralized policy for pairs of Unitree G1 humanoids on tasks where the robots can divide the work or need to coordinate their movements. I’m also developing a way to measure how efficiently they collaborate, since demonstrations alone don’t provide that reference.
